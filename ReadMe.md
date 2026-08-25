@@ -1,32 +1,31 @@
 # AI with PHP
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/anthonybudd/anthonybudd/master/img/ai-with-php.png" alt="Screenshot">
-  </a>
-  </br>
-  <a href="https://youtu.be/YNTMBs6Jh7A">
-    Watch On YouTube: youtu.be/YNTMBs6Jh7A
-  </a>
-</p>
+  
+ [Watch On YouTube: youtu.be/YNTMBs6Jh7A](https://youtu.be/YNTMBs6Jh7A)
 
-
-An experiment using PHP with the [PHP-FANN](https://github.com/bukka/php-fann) extension.
+Some experiments using PHP with the [PHP-FANN](https://github.com/bukka/php-fann) extension.
 
 ```sh
 git clone git@github.com:anthonybudd/Ai-with-php.git
 cd Ai-with-php
 
 wget https://s3.amazonaws.com/nist-srd/SD19/by_class.zip
-unzip by_class.zip // Might take a while
+unzip by_class.zip
 
 docker build -t php-fann .
 
+# Train a network
 docker run -v "$(pwd):/app" --rm php85-fann php /app/train.php 
 
+# Test the accuracy of the network.
 docker run -v "$(pwd):/app" --rm php85-fann php /app/test.php output.network
 
-docker run -v "$(pwd):/app" -p 80:80 --rm php85-fann
+# Interactive web UI
+docker run -v "$(pwd):/var/www/html" -p 80:80 --rm php85-fann
+open http://localhost
 ```
+
+
 
 # Links
 
@@ -35,7 +34,11 @@ docker run -v "$(pwd):/app" -p 80:80 --rm php85-fann
 - NIST Handprinted Characters Database - [https://www.nist.gov/srd/nist-special-database-19](https://www.nist.gov/srd/nist-special-database-19)
 - Steffen Nissen 2003 - Implementation of a Fast Artificial Neural Network Library (Fann) - [https://fann.sourceforge.net/report/](https://fann.sourceforge.net/report/)
 
+
+
 # Training Notes
+
+
 
 ### Test 1
 
@@ -86,6 +89,7 @@ Results
 
 
 ### Test 3
+
 Testing how using ~100 samples per char effects accuracy.
 
 ```php
