@@ -1,0 +1,4 @@
+/php-fann
+/by_class
+*.network
+**/.DS_Store
