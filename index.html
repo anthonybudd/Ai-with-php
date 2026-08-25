@@ -59,13 +59,14 @@
     <script>
         const canvas = document.getElementById("canvas");
         const ctx = canvas.getContext("2d");
-        ctx.fillStyle = "white";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
         const guessOutput = document.getElementById("guess");
         const checkButton = document.getElementById("check-btn");
         const clearButton = document.getElementById("clear-btn");
-
         let drawing = false;
+
+
+        ctx.fillStyle = "white";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
 
         canvas.addEventListener("mousedown", (e) => {
             drawing = true;

@@ -1,7 +1,7 @@
 # AI with PHP
 
 <p align="center">
-  <img width="350" src="https://raw.githubusercontent.com/anthonybudd/anthonybudd/master/img/ai-with-php.png" alt="Screenshot">
+  <img src="https://raw.githubusercontent.com/anthonybudd/anthonybudd/master/img/ai-with-php.png" alt="Screenshot">
   </a>
   </br>
   <a href="https://youtu.be/YNTMBs6Jh7A">
