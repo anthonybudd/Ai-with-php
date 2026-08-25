@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+    <title>Drawing Canvas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="min-h-screen bg-gray-100 flex flex-col items-center py-8">
+
+    <div class="w-full max-w-4xl px-4">
+        <h1 class="text-4xl font-bold text-center text-gray-800 mb-8">
+            AnthonyBudd/AI-With-PHP
+        </h1>
+
+        <div
+            class="flex items-center justify-between mb-4 mx-auto"
+            style="max-width: 500px;"
+        >
+            <h1
+                class="text-xl font-bold text-gray-800"
+                id="guess"
+            >
+                Draw any letter or number
+            </h1>
+
+            <button
+                id="check-btn"
+                class="px-4 py-2 bg-green-500 hover:bg-green-600 text-white font-medium rounded-lg shadow-sm transition"
+            >
+                Check
+            </button>
+
+            <button
+                id="clear-btn"
+                style="display: none;"
+                class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white font-medium rounded-lg shadow-sm transition"
+            >
+                Clear
+            </button>
+        </div>
+
+        <div class="flex w-full justify-center">
+            <canvas
+                id="canvas"
+                width="500"
+                height="500"
+                class="border border-gray-200 rounded-lg cursor-crosshair bg-white rounded-xl shadow-lg"
+            ></canvas>
+        </div>
+
+    </div>
+
+    <script>
+        const canvas = document.getElementById("canvas");
+        const ctx = canvas.getContext("2d");
+        ctx.fillStyle = "white";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        const guessOutput = document.getElementById("guess");
+        const checkButton = document.getElementById("check-btn");
+        const clearButton = document.getElementById("clear-btn");
+
+        let drawing = false;
+
+        canvas.addEventListener("mousedown", (e) => {
+            drawing = true;
+            ctx.beginPath();
+            ctx.moveTo(e.offsetX, e.offsetY);
+        });
+
+        canvas.addEventListener("mousemove", (e) => {
+            if (!drawing) return;
+
+            ctx.lineTo(e.offsetX, e.offsetY);
+            ctx.strokeStyle = "#000";
+            ctx.lineWidth = 20;
+            ctx.lineCap = "round";
+            ctx.stroke();
+        });
+
+        canvas.addEventListener("mouseup", () => {
+            drawing = false;
+        });
+
+        canvas.addEventListener("mouseleave", () => {
+            drawing = false;
+        });
+
+        clearButton.addEventListener("click", () => {
+            checkButton.style.display = 'block';
+            clearButton.style.display = 'none';
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = "white";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            guess.innerHTML = "Draw any letter or number";
+        });
+
+        checkButton.addEventListener("click", function () {
+
+            checkButton.style.display = 'none';
+            clearButton.style.display = 'block';
+
+            canvas.toBlob(function (blob) {
+                const formData = new FormData();
+                formData.append('image', blob, 'drawing.png');
+                fetch('/http.php', {
+                    method: 'POST',
+                    body: formData
+                }).then(response => response.json())
+                    .then(data => {
+                        console.log(data);
+                        guess.innerHTML = "Guess: " + data.prediction;
+                    })
+                    .catch(error => {
+                        guess.innerHTML = "Error";
+                    });
+            }, 'image/png');
+        }, false);
+
+    </script>
+
+</body>
+
+</html>

@@ -1,17 +1,21 @@
 <?php
 require './helpers.php';
 
-$args = $_SERVER['argv'] ?? [];
-if (!$args[1]) die('You must provide a network file as an argument' . PHP_EOL);
-$networkFile = $args[1];
-if (!$args[2]) die('You must provide a path to a image file as an argument' . PHP_EOL);
-$imageFile = $args[2];
+// UPDATE THIS
+$networkFile = '2026-08-25-14-08--i4096-h2-o62.network';
+
+
 
 if (!file_exists($networkFile)) die("Network file not found: {$networkFile}" . PHP_EOL);
 $ann = fann_create_from_file($networkFile);
 if (!$ann) die("Failed to load network: {$networkFile}" . PHP_EOL);
 
-$input = imageToArray($imageFile);
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') die('You must use POST with network file as argument and raw image data in body' . PHP_EOL);
+$image = $_FILES['image'];
+$rawImageData = file_get_contents($image['tmp_name']);
+if (!$rawImageData) die('No image found in POST body' . PHP_EOL);
+
+$input = imageToArray($image['tmp_name']);
 $output = fann_run($ann, $input);
 
 if ($output === false || count($output) === 0) {
@@ -21,9 +25,7 @@ if ($output === false || count($output) === 0) {
 
 $index = array_search(max($output), $output);
 $predicted = $chars[$index];
-
-echo PHP_EOL;
-echo "Prediction:    {$predicted}" . PHP_EOL;
+echo json_encode((object) ['prediction' => $predicted]);  
 
 unset($input);
 unset($output);

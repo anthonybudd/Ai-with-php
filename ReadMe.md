@@ -1,6 +1,16 @@
 # AI with PHP
 
-Some experiments using PHP with the [PHP-FANN](https://github.com/bukka/php-fann) extension.
+<p align="center">
+  <img width="350" src="https://raw.githubusercontent.com/anthonybudd/anthonybudd/master/img/ai-with-php.png" alt="Screenshot">
+  </a>
+  </br>
+  <a href="https://youtu.be/YNTMBs6Jh7A">
+    Watch On YouTube: youtu.be/YNTMBs6Jh7A
+  </a>
+</p>
+
+
+An experiment using PHP with the [PHP-FANN](https://github.com/bukka/php-fann) extension.
 
 ```sh
 git clone git@github.com:anthonybudd/Ai-with-php.git
@@ -15,7 +25,7 @@ docker run -v "$(pwd):/app" --rm php85-fann php /app/train.php
 
 docker run -v "$(pwd):/app" --rm php85-fann php /app/test.php output.network
 
-docker run -v "$(pwd):/app" --rm php85-fann php /app/predict.php fann.network /app/by_class/61/train_61/train_61_00080.png
+docker run -v "$(pwd):/app" -p 80:80 --rm php85-fann
 ```
 
 # Links
