@@ -15,13 +15,13 @@ unzip by_class.zip
 docker build -t php-fann .
 
 # Train a network
-docker run -v "$(pwd):/app" --rm php85-fann php /app/train.php 
+docker run -v "$(pwd):/var/www/html" --rm php-fann php train.php 
 
 # Test the accuracy of the network.
-docker run -v "$(pwd):/app" --rm php85-fann php /app/test.php output.network
+docker run -v "$(pwd):/var/www/html" --rm php-fann php test.php output.network
 
 # Interactive web UI
-docker run -v "$(pwd):/var/www/html" -p 80:80 --rm php85-fann
+docker run -v "$(pwd):/var/www/html" -p 80:80 --rm php-fann
 open http://localhost
 ```
 

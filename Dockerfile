@@ -36,7 +36,7 @@ RUN git clone --recursive https://github.com/bukka/php-fann.git /app/php-fann &&
 RUN pecl install imagick \
     && docker-php-ext-enable imagick
 
-
 # Copy files
 COPY * /var/www/html
+WORKDIR /var/www/html
 EXPOSE 80

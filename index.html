@@ -7,7 +7,7 @@
         name="viewport"
         content="width=device-width, initial-scale=1.0"
     >
-    <title>Drawing Canvas</title>
+    <title>AnthonyBudd/AI-With-PHP</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
@@ -57,51 +57,49 @@
     </div>
 
     <script>
-        const canvas = document.getElementById("canvas");
-        const ctx = canvas.getContext("2d");
-        const guessOutput = document.getElementById("guess");
-        const checkButton = document.getElementById("check-btn");
-        const clearButton = document.getElementById("clear-btn");
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const guessOutput = document.getElementById('guess');
+        const checkButton = document.getElementById('check-btn');
+        const clearButton = document.getElementById('clear-btn');
         let drawing = false;
 
-
-        ctx.fillStyle = "white";
+        ctx.fillStyle = 'white';
         ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-        canvas.addEventListener("mousedown", (e) => {
+        canvas.addEventListener('mousedown', (e) => {
             drawing = true;
             ctx.beginPath();
             ctx.moveTo(e.offsetX, e.offsetY);
         });
 
-        canvas.addEventListener("mousemove", (e) => {
+        canvas.addEventListener('mousemove', (e) => {
             if (!drawing) return;
-
             ctx.lineTo(e.offsetX, e.offsetY);
-            ctx.strokeStyle = "#000";
-            ctx.lineWidth = 20;
-            ctx.lineCap = "round";
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 15;
+            ctx.lineCap = 'round';
             ctx.stroke();
         });
 
-        canvas.addEventListener("mouseup", () => {
+        canvas.addEventListener('mouseup', () => {
             drawing = false;
         });
 
-        canvas.addEventListener("mouseleave", () => {
+        canvas.addEventListener('mouseleave', () => {
             drawing = false;
         });
 
-        clearButton.addEventListener("click", () => {
+        clearButton.addEventListener('click', () => {
             checkButton.style.display = 'block';
             clearButton.style.display = 'none';
             ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.fillStyle = "white";
+            ctx.fillStyle = 'white';
             ctx.fillRect(0, 0, canvas.width, canvas.height);
-            guess.innerHTML = "Draw any letter or number";
+            guess.innerHTML = 'Draw any letter or number';
         });
 
-        checkButton.addEventListener("click", function () {
+        checkButton.addEventListener('click', function () {
 
             checkButton.style.display = 'none';
             clearButton.style.display = 'block';
@@ -112,19 +110,20 @@
                 fetch('/http.php', {
                     method: 'POST',
                     body: formData
-                }).then(response => response.json())
-                    .then(data => {
-                        console.log(data);
-                        guess.innerHTML = "Guess: " + data.prediction;
-                    })
-                    .catch(error => {
-                        guess.innerHTML = "Error";
-                    });
+                }).then(data => data.clone().json().then(json => {
+                    console.log(json);
+                    guess.innerHTML = 'Guess: ' + json.prediction;
+                }).catch(error => data
+                    .clone()
+                    .text()
+                    .then(txt => (guess.innerHTML = ('Error: ').concat(txt))))
+                ).catch(error => {
+                    console.log(error);
+                    guess.innerHTML = 'Error';
+                });
             }, 'image/png');
         }, false);
-
     </script>
-
 </body>
 
 </html>

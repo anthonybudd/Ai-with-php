@@ -5,7 +5,7 @@ $args = $_SERVER['argv'] ?? [];
 if (!$args[1]) die('You must provide a network file as an argument' . PHP_EOL);
 $networkFile = $args[1];
 $tests = $args[2] ?? 100;
-$trainingDataDir = '/app/by_class/';
+$trainingDataDir = '/var/www/html/by_class/';
 
 if (!file_exists($networkFile)) die("Network file not found: {$networkFile}" . PHP_EOL);
 $ann = fann_create_from_file($networkFile);

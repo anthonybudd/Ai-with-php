@@ -2,13 +2,13 @@
 require './helpers.php';
 
 // Training Config
-$trainingDataDir = '/app/by_class/';
-$numSamples = 620;
-$maxEpochs = 1000;
+$trainingDataDir = '/var/www/html/by_class/';
+$numSamples = 1000;
+$maxEpochs = 10000;
 $learningRate = 0.01;
 $desiredError = 0.001;
-$generateNewTrainingDataOnNthEpoch = 10;
-$checkpointOnNthEpoch = 20;
+$generateNewTrainingDataOnNthEpoch = 200;
+$checkpointOnNthEpoch = 100;
 
 // Network Layers
 $network = [
