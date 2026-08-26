@@ -83,8 +83,9 @@ function generateTrainingSample(): array
 }
 
 $epoch = 0;
+$mse = 1;
 $traingData = false;
-while ($epoch <= $maxEpochs) {
+while (($epoch <= $maxEpochs) && ($mse > $desiredError)) {
     $epoch++;
     echo "Epoch: {$epoch}" . PHP_EOL;
 
