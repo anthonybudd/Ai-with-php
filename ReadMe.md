@@ -2,14 +2,23 @@
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/anthonybudd/anthonybudd/master/img/ai-with-php.png" alt="Screenshot">
-  </a>
   </br>
-  <!-- <a href="https://youtu.be/YNTMBs6Jh7A">
-    Watch On YouTube: youtu.be/YNTMBs6Jh7A
-  </a> -->
 </p>
 
 Some experiments using PHP with the [PHP-FANN](https://github.com/bukka/php-fann) extension.
+
+
+<p align="center">
+    <a href="https://youtu.be/sh04d1Z8Qgg">
+        <img width="300" src="https://raw.githubusercontent.com/anthonybudd/anthonybudd/master/img/ai-with-php-yt-video.png" alt="YouTube Video">
+    </a>
+    </br>
+    <a href="https://youtu.be/sh04d1Z8Qgg">
+    Watch On YouTube: youtu.be/sh04d1Z8Qgg
+    </a>
+</p>
+
+
 
 ```sh
 git clone git@github.com:anthonybudd/Ai-with-php.git

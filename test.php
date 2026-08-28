@@ -35,7 +35,7 @@ for ($i = 0; $i < $tests; $i++) {
 
     $predicted = $chars[$index];
     $correct = ($predicted === $expected);
-    echo "$i:  {$predicted}:{$expected} " . (($correct)? "✓" :  "✗") . PHP_EOL;
+    echo "$i:  {$predicted}:{$expected} " . (($correct)? '✓' :  '') . PHP_EOL;
     $results[] = ($correct)? 1 : 0;
 }
 

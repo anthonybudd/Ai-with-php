@@ -3,12 +3,13 @@ require './helpers.php';
 
 // Training Config
 $trainingDataDir = '/var/www/html/by_class/';
-$numSamples = 1000;
+$numSamples = 20;
 $maxEpochs = 10000;
 $learningRate = 0.01;
 $desiredError = 0.001;
-$generateNewTrainingDataOnNthEpoch = 200;
+$generateNewTrainingDataOnNthEpoch = 500;
 $checkpointOnNthEpoch = 100;
+
 
 // Network Layers
 $network = [
@@ -17,7 +18,6 @@ $network = [
     128,
     62,   // Output Layer = strlen($chars)
 ];
-
 
 $start = microtime(true);
 $inputLayer = $network[0]; 
@@ -33,7 +33,6 @@ echo "    desiredError = $desiredError;" . PHP_EOL;
 echo "    layers = [" . join(', ', $network) ."];". PHP_EOL;
 echo "    outputFile = {$outputNetworkFile};". PHP_EOL;
 echo PHP_EOL;
-
 
 $ann = fann_create_standard(count($network), ...$network);
 fann_set_activation_function_hidden($ann, FANN_SIGMOID_SYMMETRIC);
