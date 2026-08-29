@@ -148,8 +148,3 @@ Results
 - Accuracy: `12%`
 - File: `2026-08-24-13-53--i4096-h2-o62.network`
 - Training: `42 min`
-
-
-
-### Test 5
-
