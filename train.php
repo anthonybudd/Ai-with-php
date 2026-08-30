@@ -47,29 +47,20 @@ function generateTrainingSample(): array
     global $trainingDataDir;
 
     while (true) {
-
         $characterDirectory = getRandomDirectory($trainingDataDir);
-
         if ($characterDirectory === null) throw new Exception('No character directories found');
 
-        $hexCharacter = basename($characterDirectory);
-        
+        $hexCharacter = basename($characterDirectory);        
         $character = hex2bin($hexCharacter);
-
         if ($character === false) continue;
-        
         echo $character;
-
+        
         $characterPosition = strpos($chars, $character);
-
         if ($characterPosition === false) continue;
 
         $trainingDirectory = $characterDirectory . "/train_{$hexCharacter}";
-
         $image = getRandomFileInDir($trainingDirectory);
-
         if ($image === null) continue;
-
         $input = imageToArray($image);
 
         $output = array_replace(
@@ -77,7 +68,10 @@ function generateTrainingSample(): array
             [$characterPosition => 1]
         );
         
-        return [$input, $output];
+        return [
+            'input' => $input,
+            'output' => $output,
+        ];
     }
 }
 
@@ -91,16 +85,10 @@ while (($epoch <= $maxEpochs) && ($mse > $desiredError)) {
     if (!$traingData || ($epoch % $generateNewTrainingDataOnNthEpoch === 0)) {
         echo "Generating training data" . PHP_EOL;
         $traingData = fann_create_train_from_callback(
-            $numSamples,
+            $numSamples,c
             $inputLayer,
             $outputLayer,
-            function (int $_, int $__, int $___) {
-                [$input, $output] = generateTrainingSample();
-                return [
-                    'input' => $input,
-                    'output' => $output,
-                ];
-            }
+            fn (int $_, int $__, int $___) =>generateTrainingSample()
         );
         echo PHP_EOL;
     }
